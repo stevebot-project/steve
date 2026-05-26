@@ -30,7 +30,7 @@ import { EmbedBuilder, GuildMember, InteractionContextType } from "discord.js";
 export default class extends SteveCommand {
 	public override async slashRun(interaction: GuildSlashCommandInteraction, t: SteveT) {
 		const member = interaction.options.getMember("user");
-		if (!member) return interaction.editReply(t(LanguageKeys.Commands.Info.WhoisErrorMemberNotFound));
+		if (!member) return interaction.editReply(t(LanguageKeys.Commands.Info.Whois.Errors.MemberNotFound));
 
 		const embed = this.buildEmbed(t, member);
 
@@ -38,7 +38,7 @@ export default class extends SteveCommand {
 	}
 
 	public override async menuRun(interaction: GuildUserMenuCommandInteraction, t: SteveT) {
-		if (!interaction.targetMember) return interaction.reply(t(LanguageKeys.Commands.Info.WhoisErrorMemberNotFound));
+		if (!interaction.targetMember) return interaction.reply(t(LanguageKeys.Commands.Info.Whois.Errors.MemberNotFound));
 
 		const embed = this.buildEmbed(t, interaction.targetMember);
 
@@ -57,21 +57,21 @@ export default class extends SteveCommand {
 		const embed = new EmbedBuilder()
 			.addFields(
 				{
-					name: t(LanguageKeys.Commands.Info.WhoisEmbedDisplayName),
+					name: t(LanguageKeys.Commands.Info.Whois.Embed.Fields.DisplayNameName),
 					value: member.displayName,
 					inline: true,
 				},
 				{
-					name: t(LanguageKeys.Commands.Info.WhoisEmbedAccountCreated),
-					value: t(LanguageKeys.Commands.Info.WhoisDate, {
+					name: t(LanguageKeys.Commands.Info.Whois.Embed.Fields.AccountCreatedName),
+					value: t(LanguageKeys.Commands.Info.Whois.Embed.DateValue, {
 						duration: accountCreatedDuration,
 						date: accountCreatedDate,
 					}),
 					inline: true,
 				},
 				{
-					name: t(LanguageKeys.Commands.Info.WhoisEmbedJoinedGuild),
-					value: t(LanguageKeys.Commands.Info.WhoisDate, {
+					name: t(LanguageKeys.Commands.Info.Whois.Embed.Fields.JoinedGuildName),
+					value: t(LanguageKeys.Commands.Info.Whois.Embed.DateValue, {
 						duration: joindGuildDuration,
 						date: joinedGuildDate,
 					}),
@@ -79,13 +79,13 @@ export default class extends SteveCommand {
 				},
 			)
 			.setAuthor({ name: member.user.username, iconURL: member.displayAvatarURL() })
-			.setFooter({ text: t(LanguageKeys.Commands.Info.WhoisEmbedFooter, { id: member.id }) })
+			.setFooter({ text: t(LanguageKeys.Commands.Info.Whois.Embed.Footer, { id: member.id }) })
 			.setTimestamp();
 
 		if (member.roles.cache.size > 1) {
 			embed.addFields([
 				{
-					name: t(LanguageKeys.Commands.Info.WhoisEmbedRoles),
+					name: t(LanguageKeys.Commands.Info.Whois.Embed.Fields.RolesName),
 					value: member.roles.cache
 						.filter((r) => r.id !== member.guild.id)
 						.sort()

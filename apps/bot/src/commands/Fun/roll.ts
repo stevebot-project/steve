@@ -192,9 +192,9 @@ export default class extends SteveCommand {
 			const result = results[0];
 			const emoji = getEmoji(result.spec);
 			// just display the message when a single roll is made
-			return interaction.reply(t(LanguageKeys.Commands.Fun.RollEmojiResponse, { emoji, result: result.message }));
+			return interaction.reply(t(LanguageKeys.Commands.Fun.Roll.EmojiResponse, { emoji, result: result.message }));
 		}
-		message = LanguageKeys.Commands.Fun.RollResponse;
+		message = LanguageKeys.Commands.Fun.Roll.Response;
 		for (const result of results) {
 			const emoji = getEmoji(result.spec);
 			// for multiple rolls we want to make the input clear

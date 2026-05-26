@@ -1,6 +1,14 @@
 import { FT, T } from "#utils/i18n";
 
-export const AudinoAlt = T("commands/fun:audino_alt");
-export const FAlt = T("commands/fun:f_alt");
-export const RollResponse = T("commands/fun:roll_response");
-export const RollEmojiResponse = FT<{ emoji: string; result: string }>("commands/fun:roll_emoji_response");
+export const Audino = {
+	Alt: T("commands/fun:audino.alt"),
+};
+
+export const F = {
+	Alt: T("commands/fun:f.alt"),
+};
+
+export const Roll = {
+	EmojiResponse: FT<{ emoji: string; result: string }>("commands/fun:roll.emoji_response"),
+	Response: T("commands/fun:roll.response"),
+};

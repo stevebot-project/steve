@@ -1,11 +1,27 @@
 import { FT } from "#utils/i18n";
 
-export const ErrorAlreadyAssignable = FT<{ name: string }>("commands/assign:error_already_assignable");
-export const ErrorAlreadyNotAssignable = FT<{ name: string }>("commands/assign:error_already_not_assignable");
-export const ErrorNotAssignableByBot = FT<{ name: string }>("commands/assign:error_not_assignable_by_bot");
-export const ErrorNotSelfAssignable = FT<{ name: string }>("commands/assign:error_not_self_assignable");
-export const ErrorRoleNotFound = FT<{ name: string }>("commands/assign:error_role_not_found");
-export const SuccessRoleAssigned = FT<{ name: string }>("commands/assign:success_role_assigned");
-export const SuccessRoleAssignable = FT<{ name: string }>("commands/assign:success_role_assignable");
-export const SuccessRoleNotAssignable = FT<{ name: string }>("commands/assign:success_role_not_assignable");
-export const SuccessRoleRemoved = FT<{ name: string }>("commands/assign:success_role_removed");
+export const Assign = {
+	Errors: {
+		NotAssignableByBot: FT<{ name: string }>("commands/assign:assign.errors.not_assignable_by_bot"),
+		NotSelfAssignable: FT<{ name: string }>("commands/assign:assign.errors.not_self_assignable"),
+	},
+	Success: {
+		RoleAssigned: FT<{ name: string }>("commands/assign:assign:success.role_assigned"),
+		RoleRemoved: FT<{ name: string }>("commands/assign:assign.success.role_removed"),
+	},
+};
+
+export const AssignManage = {
+	Errors: {
+		AlreadyAssignable: FT<{ name: string }>("commands/assign:assign_manage.errors.already_assignable"),
+		AlreadyNotAssignable: FT<{ name: string }>("commands/assign:assign_manage.errors.already_not_assignable"),
+	},
+	Success: {
+		RoleAssignable: FT<{ name: string }>("commands/assign:assign_manage.success.role_assignable"),
+		RoleNotAssignable: FT<{ name: string }>("commands/assign:assign_manage.success.role_not_assignable"),
+	},
+};
+
+export const Errors = {
+	RoleNotFound: FT<{ name: string }>("commands/assign:assign.errors.role_not_found"),
+};

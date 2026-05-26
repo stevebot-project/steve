@@ -1,4 +1,4 @@
-export * as Assign from "#lib/i18n/keys/commands/Assign";
+export * as SelfAssign from "#lib/i18n/keys/commands/Assign";
 export * as Fun from "#lib/i18n/keys/commands/Fun";
 export * as Info from "#lib/i18n/keys/commands/Info";
 export * as Moderation from "#lib/i18n/keys/commands/Moderation";

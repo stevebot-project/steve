@@ -49,7 +49,7 @@ export default class extends Subcommand {
 
 		if (assignableRoles.includes(role.id)) {
 			return interaction.reply({
-				content: t(LanguageKeys.Commands.Assign.ErrorAlreadyAssignable, {
+				content: t(LanguageKeys.Commands.SelfAssign.AssignManage.Errors.AlreadyAssignable, {
 					name: role.name,
 				}),
 				flags: MessageFlags.Ephemeral,
@@ -59,7 +59,7 @@ export default class extends Subcommand {
 		await this.container.settings.guilds.addAssignableRole(interaction.guildId, role.id);
 
 		return interaction.reply({
-			content: t(LanguageKeys.Commands.Assign.SuccessRoleAssignable, {
+			content: t(LanguageKeys.Commands.SelfAssign.AssignManage.Success.RoleAssignable, {
 				name: role.name,
 			}),
 			flags: MessageFlags.Ephemeral,
@@ -80,7 +80,7 @@ export default class extends Subcommand {
 
 		if (!role) {
 			return interaction.reply({
-				content: t(LanguageKeys.Commands.Assign.ErrorRoleNotFound, {
+				content: t(LanguageKeys.Commands.SelfAssign.Errors.RoleNotFound, {
 					name: roleName,
 				}),
 				flags: MessageFlags.Ephemeral,
@@ -91,7 +91,7 @@ export default class extends Subcommand {
 
 		if (!assignableRoles.includes(role.id)) {
 			return interaction.reply({
-				content: t(LanguageKeys.Commands.Assign.ErrorAlreadyNotAssignable, {
+				content: t(LanguageKeys.Commands.SelfAssign.AssignManage.Errors.AlreadyNotAssignable, {
 					name: role.name,
 				}),
 				flags: MessageFlags.Ephemeral,
@@ -101,7 +101,7 @@ export default class extends Subcommand {
 		await this.container.settings.guilds.removeAssignableRole(interaction.guildId, role.id);
 
 		return interaction.reply({
-			content: t(LanguageKeys.Commands.Assign.SuccessRoleNotAssignable, {
+			content: t(LanguageKeys.Commands.SelfAssign.AssignManage.Success.RoleNotAssignable, {
 				name: role.name,
 			}),
 			flags: MessageFlags.Ephemeral,

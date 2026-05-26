@@ -27,23 +27,27 @@ export default class extends SteveCommand {
 			(r) => r.name.toLowerCase() === roleName.toLowerCase() || r.id === roleName,
 		);
 
-		if (!role) return interaction.editReply(t(LanguageKeys.Commands.Assign.ErrorRoleNotFound, { name: roleName }));
+		if (!role) {
+			return interaction.editReply(t(LanguageKeys.Commands.SelfAssign.Errors.RoleNotFound, { name: roleName }));
+		}
 
 		const guild = await SteveGuild.get(interaction.guild);
 		const assignableRoles = guild.settings!.roleAssignable;
 
 		if (!assignableRoles.includes(role.id)) {
-			return interaction.editReply(t(LanguageKeys.Commands.Assign.ErrorNotSelfAssignable, { name: role.name }));
+			return interaction.editReply(
+				t(LanguageKeys.Commands.SelfAssign.Assign.Errors.NotSelfAssignable, { name: role.name }),
+			);
 		}
 
 		if (interaction.member.roles.cache.has(role.id)) {
 			await interaction.member.roles.remove(role);
 
-			return interaction.editReply(t(LanguageKeys.Commands.Assign.SuccessRoleRemoved, { name: role.name }));
+			return interaction.editReply(t(LanguageKeys.Commands.SelfAssign.Assign.Success.RoleRemoved, { name: role.name }));
 		}
 
 		await interaction.member.roles.add(role);
 
-		return interaction.editReply(t(LanguageKeys.Commands.Assign.SuccessRoleAssigned, { name: role.name }));
+		return interaction.editReply(t(LanguageKeys.Commands.SelfAssign.Assign.Success.RoleAssigned, { name: role.name }));
 	}
 }

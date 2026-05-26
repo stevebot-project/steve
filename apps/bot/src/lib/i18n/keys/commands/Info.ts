@@ -1,9 +1,17 @@
 import { FT, T } from "#utils/i18n";
 
-export const WhoisEmbedAccountCreated = T("commands/info:whois_embed_account_created");
-export const WhoisEmbedDisplayName = T("commands/info:whois_embed_display_name");
-export const WhoisEmbedFooter = FT<{ id: string }>("commands/info:whois_embed_footer");
-export const WhoisEmbedJoinedGuild = T("commands/info:whois_embed_joined_guild");
-export const WhoisEmbedRoles = T("commands/info:whois_roles");
-export const WhoisErrorMemberNotFound = T("commands/info:whois_error_member_not_found");
-export const WhoisDate = FT<{ duration: string; date: string }>("commands/info:whois_date");
+export const Whois = {
+	Embed: {
+		DateValue: FT<{ duration: string; date: string }>("commands/info:whois.embed.date_value"),
+		Fields: {
+			AccountCreatedName: T("commands/info:whois.embed.fields.account_created_name"),
+			DisplayNameName: T("commands/info:whois.embed.fields.display_name_name"),
+			JoinedGuildName: T("commands/info:whois.embed.fields.joined_guild_name"),
+			RolesName: T("commands/info:whois.embed.fields.roles_name"),
+		},
+		Footer: FT<{ id: string }>("commands/info:whois.embed.footer"),
+	},
+	Errors: {
+		MemberNotFound: T("commands/info:whois.errors.member_not_found"),
+	},
+};

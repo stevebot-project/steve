@@ -12,7 +12,7 @@ import { ChatInputCommandInteraction } from "discord.js";
 export default class extends SteveCommand {
 	public override async slashRun(interaction: ChatInputCommandInteraction, t: SteveT) {
 		return interaction.editReply({
-			content: t(LanguageKeys.Commands.Fun.FAlt),
+			content: t(LanguageKeys.Commands.Fun.F.Alt),
 			files: [{ attachment: "./assets/images/f.png" }],
 		});
 	}
