@@ -6,7 +6,6 @@ import {
 	InteractionHandlerParseResult,
 	InteractionHandlerTypes,
 } from "@sapphire/framework";
-import { Reminder, Snippet } from "@steve/database";
 import { AutocompleteInteraction } from "discord.js";
 
 @ApplyOptions<InteractionHandlerOptions>({
@@ -23,9 +22,9 @@ export class AutocompleteHandler extends InteractionHandler {
 			return this.assignRoleNameAutocomplete(interaction);
 		}
 
-		if (interaction.commandName === "remind") {
-			return this.reminderContentAutocomplete(interaction);
-		}
+		// if (interaction.commandName === "remind") {
+		// 	return this.reminderContentAutocomplete(interaction);
+		// }
 
 		if (interaction.commandName === "snippet" || interaction.commandName === "snippets-manage") {
 			if (!interaction.inCachedGuild()) return this.none();
@@ -49,23 +48,24 @@ export class AutocompleteHandler extends InteractionHandler {
 		return response ? this.some(response) : this.none();
 	}
 
-	private async reminderContentAutocomplete(interaction: AutocompleteInteraction) {
-		const query = interaction.options.getFocused();
+	// private async reminderContentAutocomplete(interaction: AutocompleteInteraction) {
+	// 	const query = interaction.options.getFocused();
 
-		const reminders: Reminder[] = query
-			? await this.container.settings.users.searchRemindersByContent(interaction.user.id, query)
-			: await this.container.settings.users.getReminders(interaction.user.id);
+	// 	const reminders = query
+	// 		? await this.container.settings.users.searchRemindersByContent(interaction.user.id, query)
+	// 		: await this.container.settings.users.getReminders(interaction.user.id);
 
-		// TODO: reminders with the same name always end up selecting the same cuid
-		const response = reminders.map((reminder) => ({ name: reminder.content, value: reminder.id })).slice(0, 25);
+	// 	// TODO: reminders with the same name always end up selecting the same cuid
+	// 	const response = reminders.map((reminder) => ({ name: reminder.content, value: reminder.id })).slice(0, 25);
 
-		return this.some(response);
-	}
+	// 	return this.some(response);
+	// }
 
 	private async snippetNameAutocomplete(interaction: AutocompleteInteraction<"cached">) {
 		const query = interaction.options.getFocused();
 
-		const snippets: Snippet[] = query
+		// TODO: types here are messier than i would prefer, doesn't really matter but it's annoying
+		const snippets = query
 			? await this.container.settings.snippets.searchSnippetsByName(interaction.guildId, query)
 			: await this.container.settings.snippets.getGuildSnippets(interaction.guildId);
 
