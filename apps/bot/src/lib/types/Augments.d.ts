@@ -1,5 +1,6 @@
-import { SettingsProvider } from "#lib/database/SettingsProvider";
-import { GuildLoggingUtility, TimeUtility } from "../../utilities/logs";
+import SettingsProvider from "#lib/database/SettingsProvider";
+import { GuildLoggingUtility } from "#root/src/utilities/logs";
+import { TimeUtility } from "#root/src/utilities/time";
 
 declare module "@sapphire/framework" {
 	interface Preconditions {
@@ -14,7 +15,7 @@ declare module "@sapphire/pieces" {
 }
 
 declare module "@sapphire/plugin-utilities-store" {
-	export interface Utilities {
+	interface Utilities {
 		time: TimeUtility;
 		logs: GuildLoggingUtility;
 	}
