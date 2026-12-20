@@ -20,9 +20,10 @@ export const STEVE_CLIENT_OPTIONS: ClientOptions = {
 	},
 	i18n: setInternationalizationOptions(),
 	intents: [
-		GatewayIntentBits.Guilds,
+		GatewayIntentBits.GuildExpressions,
 		GatewayIntentBits.GuildMembers,
 		GatewayIntentBits.GuildMessages,
+		GatewayIntentBits.Guilds,
 		GatewayIntentBits.MessageContent,
 	],
 	loadMessageCommandListeners: true,

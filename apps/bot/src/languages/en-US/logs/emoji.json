@@ -1,0 +1,13 @@
+{
+	"create": {
+		"embed": {
+			"title": "Emoji Created | {{name}}"
+		}
+	},
+	"delete": {
+		"embed": {
+			"title": "Emoji Deleted | {{name}}"
+		}
+	},
+	"embed_footer": "Emoji ID: {{id}}"
+}
