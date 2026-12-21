@@ -3,9 +3,9 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "main": "./src/index.ts",
+  "main": "./src/generated/prisma/index.js",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/generated/prisma/index.js"
   },
   "scripts": {
     "db:generate": "prisma generate",
