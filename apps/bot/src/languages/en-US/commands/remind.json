@@ -1,0 +1,8 @@
+{
+	"set": {
+		"success": "I'll remind you about that in **{{duration}}**."
+	},
+	"task": {
+		"reminder": "{{user}}, here's the reminder you asked for: **{{content}}**"
+	}
+}

@@ -1,3 +1,4 @@
+import { container } from "@sapphire/framework";
 import { PrismaClient } from "@steve/database";
 import { Snowflake } from "discord.js";
 
@@ -20,6 +21,12 @@ export default class UserSettings {
 		});
 	}
 
+	public async getReminderById(id: string) {
+		return this.prisma.reminder.findUnique({
+			where: { id },
+		});
+	}
+
 	public async searchRemindersByContent(userId: Snowflake, query: string) {
 		return this.prisma.reminder.findMany({
 			where: {
@@ -34,7 +41,8 @@ export default class UserSettings {
 
 	public async setReminder(content: string, channelId: Snowflake, userId: Snowflake, duration: number) {
 		const sendAt = Date.now() + duration;
-		return this.prisma.reminder.create({
+
+		const reminder = await this.prisma.reminder.create({
 			data: {
 				channelId,
 				content,
@@ -42,5 +50,9 @@ export default class UserSettings {
 				user: { connectOrCreate: { where: { id: userId }, create: { id: userId } } },
 			},
 		});
+
+		const payload = { id: reminder.id };
+
+		return container.tasks.create({ name: "reminder", payload }, duration);
 	}
 }

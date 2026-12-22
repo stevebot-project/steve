@@ -14,6 +14,12 @@ declare module "@sapphire/pieces" {
 	}
 }
 
+declare module "@sapphire/plugin-scheduled-tasks" {
+	interface ScheduledTasks {
+		reminder: { id: string };
+	}
+}
+
 declare module "@sapphire/plugin-utilities-store" {
 	interface Utilities {
 		time: TimeUtility;
