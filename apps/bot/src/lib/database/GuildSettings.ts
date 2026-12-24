@@ -38,6 +38,15 @@ export default class GuildSettings {
 		});
 	}
 
+	public async getChannelSettings(guildSnowflake: Snowflake) {
+		const result = await this.prisma.guild.findUnique({
+			where: { id: guildSnowflake },
+			select: { channelMemberlog: true, channelReminder: true, channelServerlog: true },
+		});
+
+		return [result?.channelMemberlog || null, result?.channelReminder || null, result?.channelServerlog || null];
+	}
+
 	public async getGuild(guildSnowflake: Snowflake) {
 		return this.prisma.guild.findUnique({
 			where: { id: guildSnowflake },
