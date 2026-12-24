@@ -10,6 +10,8 @@
 	"ping_success": "Pong! Your ping is {{latency}}ms.",
 	"set_memberlog_already_exists": "{{mention}} is already set as this server's memberlog.",
 	"set_memberlog_success": "{{mention}} is now set as the memberlog.",
+	"set_reminder_channel_already_exists": "{{mention}} is already set as this server's reminder channel.",
+	"set_reminder_channel_success": "{{mention}} is now set as the reminder channel.",
 	"set_serverlog_already_exists": "{{mention}} is already set as this server's serverlog.",
 	"set_serverlog_success": "{{mention}} is now set as the serverlog."
 }

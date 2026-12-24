@@ -1,4 +1,5 @@
 import SettingsProvider from "#lib/database/SettingsProvider";
+import { ComponentsUtility } from "#root/src/utilities/components";
 import { GuildLoggingUtility } from "#root/src/utilities/logs";
 import { TimeUtility } from "#root/src/utilities/time";
 
@@ -22,6 +23,7 @@ declare module "@sapphire/plugin-scheduled-tasks" {
 
 declare module "@sapphire/plugin-utilities-store" {
 	interface Utilities {
+		components: ComponentsUtility;
 		time: TimeUtility;
 		logs: GuildLoggingUtility;
 	}

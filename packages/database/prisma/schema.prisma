@@ -49,12 +49,13 @@ model Guild {
 }
 
 model Reminder {
-  id        String   @id @default(cuid())
-  content   String
-  channelId String   @db.VarChar(19)
-  sendAt    DateTime
-  user      User     @relation(fields: [userId], references: [id])
-  userId    String   @db.VarChar(19)
+  id          String   @id @default(cuid())
+  content     String
+  channelId   String   @db.VarChar(19)
+  hideContent Boolean
+  sendAt      DateTime
+  user        User     @relation(fields: [userId], references: [id])
+  userId      String   @db.VarChar(19)
 
   @@map("reminders")
 }

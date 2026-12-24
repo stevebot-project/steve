@@ -1,8 +1,19 @@
 {
 	"set": {
+		"duration_error": "{{duration}} is not a valid duration.",
 		"success": "I'll remind you about that in **{{duration}}**."
 	},
 	"task": {
 		"reminder": "{{user}}, here's the reminder you asked for: **{{content}}**"
+	},
+	"view": {
+			"cancel_button": "Cancel",
+			"content_duration": "**{{content}}**\n*{{duration}} remaining*",
+			"next_button": "Next",
+			"no_reminders": "### No reminders to display!",
+			"previous_button": "Previous",
+			"private": "Private Reminder",
+			"thumbnail": "Steve wearing sunglassses and making a peace sign with his hand.",
+			"title": "# Pending Reminders"
 	}
 }

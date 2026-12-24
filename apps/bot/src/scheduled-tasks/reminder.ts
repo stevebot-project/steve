@@ -14,8 +14,13 @@ export default class extends ScheduledTask {
 
 		if (!channel || !channel.isSendable()) {
 			const user = await this.container.client.users.fetch(reminder.userId);
+
+			await this.container.settings.users.cancelReminder(reminder.id);
+
 			return user.send({ content: reminder.content });
 		}
+
+		await this.container.settings.users.cancelReminder(reminder.id);
 
 		const t = useT(await fetchT(channel));
 
