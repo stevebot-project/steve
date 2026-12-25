@@ -9,11 +9,8 @@ export const FeedbackModalTitle = T("commands/system:feedback_modal_title");
 export const FeedbackSubmissionFailure = T("commands/system:feedback_submission_failure");
 export const FeedbackSubmissionSuccess = T("commands/system:feedback_submission_success");
 export const PingSuccess = FT<{ latency: number }>("commands/system:ping_success");
-export const SetMemberlogAlreadyExists = FT<{ mention: string }>("commands/system:set_memberlog_already_exists");
-export const SetMemberlogSuccess = FT<{ mention: string }>("commands/system:set_memberlog_success");
-export const SetReminderChannelAlreadyExists = FT<{ mention: string }>(
-	"commands/system:set_reminder_channel_already_exists",
-);
-export const SetReminderChannelSuccess = FT<{ mention: string }>("commands/system:set_reminder_channel_success");
-export const SetServerlogAlreadyExists = FT<{ mention: string }>("commands/system:set_serverlog_already_exists");
-export const SetServerlogSuccess = FT<{ mention: string }>("commands/system:set_serverlog_success");
+export const SettingsChannelsMemberlogLabel = T("commands/system:settings-channels_memberlog_label");
+export const SettingsChannelsModalTitle = FT<{ guild: string }>("commands/system:settings-channels_modal_title");
+export const SettingsChannelsNotSet = T("commands/system:settings-channels_not_set");
+export const SettingsChannelsReminderChannelLabel = T("commands/system:settings-channels_reminder_channel_label");
+export const SettingsChannelsServerlogLabel = T("commands/system:settings-channels_serverlog_label");

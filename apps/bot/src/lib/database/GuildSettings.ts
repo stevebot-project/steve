@@ -96,7 +96,7 @@ export default class GuildSettings {
 		});
 	}
 
-	public async setMemberlogChannel(guildSnowflake: Snowflake, channelSnowflake: Snowflake) {
+	public async setMemberlogChannel(guildSnowflake: Snowflake, channelSnowflake: Snowflake | null) {
 		return this.prisma.guild.update({
 			where: { id: guildSnowflake },
 			data: {
@@ -105,7 +105,7 @@ export default class GuildSettings {
 		});
 	}
 
-	public async setReminderChannel(guildSnowflake: Snowflake, channelSnowflake: Snowflake) {
+	public async setReminderChannel(guildSnowflake: Snowflake, channelSnowflake: Snowflake | null) {
 		return this.prisma.guild.update({
 			where: { id: guildSnowflake },
 			data: {
@@ -114,7 +114,7 @@ export default class GuildSettings {
 		});
 	}
 
-	public async setServerlogChannel(guildSnowflake: Snowflake, channelSnowflake: Snowflake) {
+	public async setServerlogChannel(guildSnowflake: Snowflake, channelSnowflake: Snowflake | null) {
 		return this.prisma.guild.update({
 			where: { id: guildSnowflake },
 			data: {
