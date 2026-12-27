@@ -26,7 +26,7 @@ export const Update = {
 	DisplayName: {
 		Embed: {
 			Field: {
-				Name: T("logs/guildmember:update.display_name.embed.name"),
+				Name: T("logs/guildmember:update.display_name.embed.field.name"),
 			},
 		},
 	},
