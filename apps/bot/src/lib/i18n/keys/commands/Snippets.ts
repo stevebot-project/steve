@@ -1,4 +1,4 @@
-import { FT } from "#utils/i18n";
+import { FT } from "#utils/language";
 
 export const AddSuccess = FT<{ name: string }>("commands/snippets:add_success");
 export const EditSuccess = FT<{ name: string }>("commands/snippets:edit_success");

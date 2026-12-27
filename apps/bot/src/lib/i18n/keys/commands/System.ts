@@ -1,4 +1,4 @@
-import { FT, T } from "#utils/i18n";
+import { FT, T } from "#utils/language";
 
 export const EvalError = FT<{ result: string; time: string }>("commands/system:eval_error");
 export const EvalOutput = FT<{ result: string; time: string }>("commands/system:eval_output");

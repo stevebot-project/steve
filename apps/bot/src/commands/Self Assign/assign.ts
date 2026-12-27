@@ -1,7 +1,7 @@
 import { LanguageKeys } from "#lib/i18n/index";
 import { GuildSlashCommandInteraction, SteveCommand, SteveCommandOptions } from "#lib/structures/commands/SteveCommand";
 import { SteveGuild } from "#lib/structures/SteveGuild";
-import { SteveT } from "#utils/i18n";
+import { SteveT } from "#utils/language";
 import { ApplyOptions, RegisterChatInputCommand } from "@sapphire/decorators";
 import { InteractionContextType } from "discord.js";
 

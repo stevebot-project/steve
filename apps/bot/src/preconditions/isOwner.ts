@@ -1,5 +1,5 @@
 import { LanguageKeys } from "#lib/i18n/index";
-import { useT } from "#utils/i18n";
+import { useT } from "#utils/language";
 import { AllFlowsPrecondition } from "@sapphire/framework";
 import { fetchT, type Target } from "@sapphire/plugin-i18next";
 import { User, type CommandInteraction, type ContextMenuCommandInteraction, type Message } from "discord.js";

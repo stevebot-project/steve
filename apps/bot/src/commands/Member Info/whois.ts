@@ -5,7 +5,8 @@ import {
 	SteveCommand,
 	SteveCommandOptions,
 } from "#lib/structures/commands/SteveCommand";
-import { SteveT } from "#utils/i18n";
+import { SteveT } from "#utils/language";
+import { defaultDateFormat, friendlyDuration } from "#utils/time";
 import { ApplyOptions, RegisterChatInputCommand, RegisterUserContextMenuCommand } from "@sapphire/decorators";
 import { EmbedBuilder, GuildMember, InteractionContextType } from "discord.js";
 
@@ -46,8 +47,6 @@ export default class extends SteveCommand {
 	}
 
 	private buildEmbed(t: SteveT, member: GuildMember) {
-		const { defaultDateFormat, friendlyDuration } = this.container.utilities.time;
-
 		const accountCreatedDate = defaultDateFormat.display(member.user.createdTimestamp);
 		const accountCreatedDuration = friendlyDuration(Date.now() - member.user.createdTimestamp, 1);
 

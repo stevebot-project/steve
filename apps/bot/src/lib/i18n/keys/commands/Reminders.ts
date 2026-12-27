@@ -1,4 +1,4 @@
-import { FT, T } from "#utils/i18n";
+import { FT, T } from "#utils/language";
 
 export const Set = {
 	DurationError: T("commands/remind:set.duration_error"),

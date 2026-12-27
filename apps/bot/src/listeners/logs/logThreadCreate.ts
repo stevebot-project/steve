@@ -1,6 +1,7 @@
 import { LanguageKeys } from "#lib/i18n/index";
 import { GuildLogColors } from "#lib/types/Enums";
-import { useT } from "#utils/i18n";
+import { useT } from "#utils/language";
+import { fetchExecutor, fetchServerlog, parseChannelType } from "#utils/logs";
 import { ApplyOptions } from "@sapphire/decorators";
 import { Listener, ListenerOptions } from "@sapphire/framework";
 import { fetchT } from "@sapphire/plugin-i18next";
@@ -10,8 +11,6 @@ import { AuditLogEvent, EmbedBuilder, Events, ThreadChannel } from "discord.js";
 export default class extends Listener {
 	public async run(thread: ThreadChannel, newlyCreated: boolean) {
 		if (!newlyCreated) return;
-		const { fetchExecutor, fetchServerlog, parseChannelType } = this.container.utilities.logs;
-
 		const serverlog = await fetchServerlog(thread.guild);
 		if (!serverlog) return;
 

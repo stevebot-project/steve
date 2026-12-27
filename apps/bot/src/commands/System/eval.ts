@@ -1,6 +1,6 @@
 import { LanguageKeys } from "#lib/i18n/index";
 import { SteveCommand, SteveCommandOptions } from "#lib/structures/commands/SteveCommand";
-import { SteveT } from "#utils/i18n";
+import { SteveT } from "#utils/language";
 import { ApplyOptions } from "@sapphire/decorators";
 import { LogLevel, type Args } from "@sapphire/framework";
 import { Stopwatch } from "@sapphire/stopwatch";

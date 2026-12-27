@@ -1,4 +1,4 @@
-import { FT, T } from "#utils/i18n";
+import { FT, T } from "#utils/language";
 
 export const ErrorGenericFail = FT<{ member: string }>("commands/moderation:error_generic_fail");
 export const ErrorInvalidDuration = FT<{ input: string }>("commands/moderation:error_invalid_duration");

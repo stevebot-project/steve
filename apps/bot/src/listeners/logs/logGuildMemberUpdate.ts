@@ -1,6 +1,7 @@
 import { LanguageKeys } from "#lib/i18n/index";
 import { GuildLogColors } from "#lib/types/Enums";
-import { SteveT, useT } from "#utils/i18n";
+import { SteveT, useT } from "#utils/language";
+import { fetchMemberlog, fetchMostRecentAuditLog, getExecutorFromEntry } from "#utils/logs";
 import { ApplyOptions } from "@sapphire/decorators";
 import { Listener, ListenerOptions } from "@sapphire/framework";
 import { fetchT } from "@sapphire/plugin-i18next";
@@ -9,7 +10,6 @@ import { AuditLogEvent, EmbedBuilder, Guild, GuildMember, PartialGuildMember, Te
 @ApplyOptions<ListenerOptions>({ event: "guildMemberUpdate" })
 export default class extends Listener {
 	public async run(oldMember: GuildMember | PartialGuildMember, newMember: GuildMember) {
-		const { fetchMemberlog } = this.container.utilities.logs;
 		const memberlog = await fetchMemberlog(newMember.guild);
 		if (!memberlog) return;
 
@@ -26,7 +26,6 @@ export default class extends Listener {
 
 	private async getRoleChangeInfo(guild: Guild): Promise<RoleChangeInfo[]> {
 		const changes: RoleChangeInfo[] = [];
-		const { fetchMostRecentAuditLog, getExecutorFromEntry } = this.container.utilities.logs;
 
 		const entry = await fetchMostRecentAuditLog(guild, AuditLogEvent.MemberRoleUpdate);
 		const executor = await getExecutorFromEntry(entry);

@@ -1,5 +1,5 @@
 import { LanguageKeys } from "#lib/i18n/index";
-import { SteveT, useT } from "#utils/i18n";
+import { SteveT, useT } from "#utils/language";
 import { Args, Command, CommandOptions } from "@sapphire/framework";
 import { fetchT, Target } from "@sapphire/plugin-i18next";
 import {

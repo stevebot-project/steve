@@ -1,4 +1,5 @@
-import { useT } from "#utils/i18n";
+import { buildReminderDisplay } from "#utils/components";
+import { useT } from "#utils/language";
 import { ApplyOptions } from "@sapphire/decorators";
 import { InteractionHandler, InteractionHandlerOptions, InteractionHandlerTypes } from "@sapphire/framework";
 import { fetchT } from "@sapphire/plugin-i18next";
@@ -21,12 +22,7 @@ export default class extends InteractionHandler {
 		const t = useT(await fetchT(interaction));
 
 		const newPageReminders = await this.container.settings.users.getReminders(userId, page);
-		const newDisplay = await this.container.utilities.components.buildReminderDisplay(
-			newPageReminders,
-			page,
-			interaction.inGuild(),
-			t,
-		);
+		const newDisplay = await buildReminderDisplay(newPageReminders, page, interaction.inGuild(), t);
 
 		return interaction.editReply({
 			allowedMentions: { parse: [] },

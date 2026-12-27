@@ -1,3 +1,3 @@
-import { T } from "#utils/i18n";
+import { T } from "#utils/language";
 
 export const NotOwner = T("preconditions/isOwner:not_owner");

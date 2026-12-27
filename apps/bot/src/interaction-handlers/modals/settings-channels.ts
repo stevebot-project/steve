@@ -1,5 +1,5 @@
 import { LanguageKeys } from "#lib/i18n/index";
-import { SteveT, useT } from "#utils/i18n";
+import { SteveT, useT } from "#utils/language";
 import { randomDftba } from "#utils/util";
 import { ApplyOptions } from "@sapphire/decorators";
 import {

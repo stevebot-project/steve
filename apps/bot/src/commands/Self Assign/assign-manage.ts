@@ -1,6 +1,6 @@
 import { LanguageKeys } from "#lib/i18n/index";
 import { SteveGuild } from "#lib/structures/SteveGuild";
-import { useT } from "#utils/i18n";
+import { useT } from "#utils/language";
 import { ApplyOptions, RegisterChatInputCommand } from "@sapphire/decorators";
 import { fetchT } from "@sapphire/plugin-i18next";
 import { Subcommand, SubcommandOptions } from "@sapphire/plugin-subcommands";

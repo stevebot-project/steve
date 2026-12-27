@@ -1,4 +1,4 @@
-import { FT, T } from "#utils/i18n";
+import { FT, T } from "#utils/language";
 
 export const Audino = {
 	Alt: T("commands/fun:audino.alt"),

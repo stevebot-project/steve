@@ -1,6 +1,7 @@
 import { LanguageKeys } from "#lib/i18n/index";
 import { GuildSlashCommandInteraction, SteveCommand, SteveCommandOptions } from "#lib/structures/commands/SteveCommand";
-import { SteveT } from "#utils/i18n";
+import { SteveT } from "#utils/language";
+import { parseDuration } from "#utils/time";
 import { ApplyOptions, RegisterChatInputCommand } from "@sapphire/decorators";
 import { DurationFormatter } from "@sapphire/duration";
 import { Time } from "@sapphire/timestamp";
@@ -40,7 +41,7 @@ export default class extends SteveCommand {
 				t(LanguageKeys.Commands.Moderation.ErrorNotModeratable, { member: target.user.username }),
 			);
 
-		const duration = this.container.utilities.time.parseDuration(interaction.options.getString("duration")!);
+		const duration = parseDuration(interaction.options.getString("duration")!);
 		if (!duration) {
 			return interaction.editReply(
 				t(LanguageKeys.Commands.Moderation.ErrorInvalidDuration, { input: interaction.options.getString("duration")! }),

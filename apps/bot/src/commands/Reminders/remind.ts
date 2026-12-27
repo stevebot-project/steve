@@ -1,5 +1,7 @@
 import { LanguageKeys } from "#lib/i18n/index";
-import { useT } from "#utils/i18n";
+import { buildReminderDisplay } from "#utils/components";
+import { useT } from "#utils/language";
+import { friendlyDuration, parseDuration } from "#utils/time";
 import { ApplyOptions, RegisterChatInputCommand } from "@sapphire/decorators";
 import { container } from "@sapphire/framework";
 import { fetchT } from "@sapphire/plugin-i18next";
@@ -45,7 +47,6 @@ export default class extends Subcommand {
 
 		const content = interaction.options.getString("content", true);
 
-		const { friendlyDuration, parseDuration } = this.container.utilities.time;
 		const duration = parseDuration(interaction.options.getString("duration", true));
 		if (!duration) return interaction.editReply(t(LanguageKeys.Commands.Reminders.Set.DurationError));
 
@@ -64,12 +65,7 @@ export default class extends Subcommand {
 		const t = useT(await fetchT(interaction));
 
 		const reminders = await this.userSettings.getReminders(interaction.user.id, 0);
-		const reminderDisplay = await this.container.utilities.components.buildReminderDisplay(
-			reminders,
-			0,
-			interaction.inGuild(),
-			t,
-		);
+		const reminderDisplay = await buildReminderDisplay(reminders, 0, interaction.inGuild(), t);
 
 		return interaction.editReply({
 			allowedMentions: { parse: [] },

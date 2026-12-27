@@ -1,4 +1,4 @@
-import { FT } from "#utils/i18n";
+import { FT } from "#utils/language";
 
 export const Create = {
 	Embed: {

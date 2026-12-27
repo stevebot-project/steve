@@ -1,6 +1,7 @@
 import { LanguageKeys } from "#lib/i18n/index";
 import { GuildLogColors } from "#lib/types/Enums";
-import { useT } from "#utils/i18n";
+import { useT } from "#utils/language";
+import { fetchExecutor, fetchServerlog, parseChannelType } from "#utils/logs";
 import { ApplyOptions } from "@sapphire/decorators";
 import { Listener, ListenerOptions } from "@sapphire/framework";
 import { fetchT } from "@sapphire/plugin-i18next";
@@ -10,8 +11,6 @@ import { AuditLogEvent, DMChannel, EmbedBuilder, NonThreadGuildBasedChannel } fr
 export default class extends Listener {
 	public async run(channel: DMChannel | NonThreadGuildBasedChannel) {
 		if (channel instanceof DMChannel) return;
-
-		const { fetchExecutor, fetchServerlog, parseChannelType } = this.container.utilities.logs;
 
 		const serverlog = await fetchServerlog(channel.guild);
 		if (!serverlog) return;
