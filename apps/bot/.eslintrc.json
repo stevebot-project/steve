@@ -8,5 +8,11 @@
     "rules": {
       "prettier/prettier": 0
     }
-  }]
+  },
+	{
+		"files": ["src/listeners/logs/*"],
+		"rules": {
+			"@typescript-eslint/require-await": 0
+		}
+		}]
 }

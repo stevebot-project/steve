@@ -1,24 +1,20 @@
 import { LanguageKeys } from "#lib/i18n/index";
-import { GuildLogColors } from "#lib/types/Enums";
-import { useT } from "#utils/language";
-import { fetchExecutor, fetchServerlog, parseChannelType } from "#utils/logs";
+import { LogListener, LogListenerOptions } from "#lib/structures/listeners/LogListener";
+import { GuildLogColors, LogChannel } from "#lib/types/Enums";
+import { SteveT } from "#utils/language";
+import { fetchExecutor, parseChannelType } from "#utils/logs";
 import { ApplyOptions } from "@sapphire/decorators";
-import { Listener, ListenerOptions } from "@sapphire/framework";
-import { fetchT } from "@sapphire/plugin-i18next";
-import { AuditLogEvent, DMChannel, EmbedBuilder, NonThreadGuildBasedChannel } from "discord.js";
+import { AuditLogEvent, DMChannel, EmbedBuilder, Events, NonThreadGuildBasedChannel } from "discord.js";
 
-@ApplyOptions<ListenerOptions>({ event: "channelDelete" })
-export default class extends Listener {
-	public async run(channel: DMChannel | NonThreadGuildBasedChannel) {
-		if (channel instanceof DMChannel) return;
-
-		const serverlog = await fetchServerlog(channel.guild);
-		if (!serverlog) return;
-
-		const t = useT(await fetchT(channel.guild));
+@ApplyOptions<LogListenerOptions>({ event: Events.ChannelDelete, channel: LogChannel.Serverlog })
+export default class extends LogListener<Events.ChannelDelete> {
+	protected async buildEmbeds(t: SteveT, channel: DMChannel | NonThreadGuildBasedChannel) {
+		if (channel.isDMBased()) return [];
 
 		const executor = await fetchExecutor(channel.guild, AuditLogEvent.ChannelDelete);
+
 		const type = parseChannelType(channel.type, t);
+
 		const title = channel.parent
 			? t(LanguageKeys.Logs.Channel.Delete.Embed.Title.HasParent, {
 					name: channel.name,
@@ -34,6 +30,6 @@ export default class extends Listener {
 			.setTimestamp()
 			.setTitle(title);
 
-		return serverlog.send({ embeds: [embed] });
+		return [embed];
 	}
 }

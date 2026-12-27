@@ -1,20 +1,14 @@
 import { LanguageKeys } from "#lib/i18n/index";
-import { GuildLogColors } from "#lib/types/Enums";
-import { useT } from "#utils/language";
-import { fetchExecutor, fetchServerlog } from "#utils/logs";
+import { LogListener, LogListenerOptions } from "#lib/structures/listeners/LogListener";
+import { GuildLogColors, LogChannel } from "#lib/types/Enums";
+import { SteveT } from "#utils/language";
+import { fetchExecutor } from "#utils/logs";
 import { ApplyOptions } from "@sapphire/decorators";
-import { Listener, ListenerOptions } from "@sapphire/framework";
-import { fetchT } from "@sapphire/plugin-i18next";
 import { AuditLogEvent, EmbedBuilder, Events, GuildEmoji } from "discord.js";
 
-@ApplyOptions<ListenerOptions>({ event: Events.GuildEmojiDelete })
-export default class extends Listener {
-	public async run(emoji: GuildEmoji) {
-		const serverlog = await fetchServerlog(emoji.guild);
-		if (!serverlog) return;
-
-		const t = useT(await fetchT(emoji.guild));
-
+@ApplyOptions<LogListenerOptions>({ event: Events.GuildEmojiDelete, channel: LogChannel.Serverlog })
+export default class extends LogListener<Events.GuildEmojiDelete> {
+	protected async buildEmbeds(t: SteveT, emoji: GuildEmoji) {
 		const executor = await fetchExecutor(emoji.guild, AuditLogEvent.EmojiDelete);
 
 		const embed = new EmbedBuilder()
@@ -24,6 +18,6 @@ export default class extends Listener {
 			.setTitle(t(LanguageKeys.Logs.Emoji.Delete.Embed.Title, { name: emoji.name }))
 			.setTimestamp();
 
-		return serverlog.send({ embeds: [embed] });
+		return [embed];
 	}
 }

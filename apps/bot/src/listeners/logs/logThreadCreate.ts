@@ -1,23 +1,20 @@
 import { LanguageKeys } from "#lib/i18n/index";
-import { GuildLogColors } from "#lib/types/Enums";
-import { useT } from "#utils/language";
-import { fetchExecutor, fetchServerlog, parseChannelType } from "#utils/logs";
+import { LogListener, LogListenerOptions } from "#lib/structures/listeners/LogListener";
+import { GuildLogColors, LogChannel } from "#lib/types/Enums";
+import { SteveT } from "#utils/language";
+import { fetchExecutor, parseChannelType } from "#utils/logs";
 import { ApplyOptions } from "@sapphire/decorators";
-import { Listener, ListenerOptions } from "@sapphire/framework";
-import { fetchT } from "@sapphire/plugin-i18next";
 import { AuditLogEvent, EmbedBuilder, Events, ThreadChannel } from "discord.js";
 
-@ApplyOptions<ListenerOptions>({ event: Events.ThreadCreate })
-export default class extends Listener {
-	public async run(thread: ThreadChannel, newlyCreated: boolean) {
-		if (!newlyCreated) return;
-		const serverlog = await fetchServerlog(thread.guild);
-		if (!serverlog) return;
-
-		const t = useT(await fetchT(thread.guild));
+@ApplyOptions<LogListenerOptions>({ event: Events.ThreadCreate, channel: LogChannel.Serverlog })
+export default class extends LogListener<Events.ThreadCreate> {
+	protected async buildEmbeds(t: SteveT, thread: ThreadChannel, newlyCreated: boolean) {
+		if (!newlyCreated) return [];
 
 		const executor = await fetchExecutor(thread.guild, AuditLogEvent.ThreadCreate);
+
 		const type = parseChannelType(thread.type, t);
+
 		const title = thread.parent
 			? t(LanguageKeys.Logs.Channel.Create.Embed.Title.HasParent, {
 					name: thread.name,
@@ -33,6 +30,6 @@ export default class extends Listener {
 			.setTimestamp()
 			.setTitle(title);
 
-		return serverlog.send({ embeds: [embed] });
+		return [embed];
 	}
 }

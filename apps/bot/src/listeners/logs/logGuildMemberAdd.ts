@@ -1,22 +1,15 @@
 import { LanguageKeys } from "#lib/i18n/index";
-import { GuildLogColors } from "#lib/types/Enums";
-import { useT } from "#utils/language";
-import { fetchMemberlog } from "#utils/logs";
+import { LogListener, LogListenerOptions } from "#lib/structures/listeners/LogListener";
+import { GuildLogColors, LogChannel } from "#lib/types/Enums";
+import { SteveT } from "#utils/language";
 import { friendlyDuration } from "#utils/time";
 import { ApplyOptions } from "@sapphire/decorators";
-import { Listener, ListenerOptions } from "@sapphire/framework";
-import { fetchT } from "@sapphire/plugin-i18next";
-import { EmbedBuilder, GuildMember } from "discord.js";
+import { EmbedBuilder, Events, GuildMember } from "discord.js";
 
-@ApplyOptions<ListenerOptions>({ event: "guildMemberAdd" })
-export default class extends Listener {
-	public async run(member: GuildMember) {
-		const memberlog = await fetchMemberlog(member.guild);
-		if (!memberlog) return;
-
+@ApplyOptions<LogListenerOptions>({ event: "guildMemberAdd", channel: LogChannel.Memberlog })
+export default class extends LogListener<Events.GuildMemberAdd> {
+	protected async buildEmbeds(t: SteveT, member: GuildMember) {
 		const accountCreatedTime = friendlyDuration(Date.now() - member.user.createdTimestamp, 1);
-
-		const t = useT(await fetchT(member.guild));
 
 		const embed = new EmbedBuilder()
 			.addFields({
@@ -28,6 +21,6 @@ export default class extends Listener {
 			.setFooter({ text: t(LanguageKeys.Logs.GuildMember.EmbedFooter, { id: member.id }) })
 			.setTimestamp();
 
-		return memberlog.send({ embeds: [embed] });
+		return [embed];
 	}
 }
