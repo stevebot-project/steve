@@ -14,7 +14,7 @@ import {
 } from "@sapphire/framework";
 import { ClientOptions, Events, GatewayIntentBits } from "discord.js";
 
-ApplicationCommandRegistries.setDefaultBehaviorWhenNotIdentical(RegisterBehavior.Overwrite);
+ApplicationCommandRegistries.setDefaultBehaviorWhenNotIdentical(RegisterBehavior.BulkOverwrite);
 
 function setInternationalizationOptions() {
 	return {
