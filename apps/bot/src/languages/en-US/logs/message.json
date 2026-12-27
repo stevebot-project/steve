@@ -1,0 +1,15 @@
+{
+	"bulk": {
+		"embed": {
+			"footer": "Channel ID: {{id}}",
+			"title": "{{size}} messages deleted from {{channel}}"
+		}
+	},
+	"delete": {
+		"embed": {
+			"footer": "Message ID: {{id}} | Sent {{time}} ago",
+			"title": "Message Deleted from {{channel}}{{parent}}"
+		},
+		"unable_to_display": "Message is unable to be displayed."
+	}
+}
