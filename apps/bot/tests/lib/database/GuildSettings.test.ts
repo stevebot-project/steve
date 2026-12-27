@@ -46,6 +46,8 @@ describe("GuildSettings", () => {
 		logEventRoleCreate: true,
 		logEventRoleDelete: true,
 		logEventRoleUpdate: true,
+		logEventThreadCreate: true,
+		logEventThreadDelete: true,
 		roleAdministrator: null,
 		roleAssignable: [],
 		roleModerator: null,

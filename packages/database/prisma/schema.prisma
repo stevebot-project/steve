@@ -40,6 +40,8 @@ model Guild {
   logEventRoleCreate        Boolean   @default(true) @map("logEvents.roleCreate")
   logEventRoleDelete        Boolean   @default(true) @map("logEvents.roleDelete")
   logEventRoleUpdate        Boolean   @default(true) @map("logEvents.roleUpdate")
+  logEventThreadCreate      Boolean   @default(true) @map("logEvents.threadCreate")
+  logEventThreadDelete      Boolean   @default(true) @map("logEvents.threadDelete")
   roleAdministrator         String?   @map("roles.administrator") @db.VarChar(19)
   roleAssignable            String[]  @default([]) @map("roles.assignable") @db.VarChar(19)
   roleModerator             String?   @map("roles.moderator") @db.VarChar(19)
