@@ -1,11 +1,10 @@
 import { LanguageKeys } from "#lib/i18n/index";
 import { SteveT, useT } from "#utils/language";
-import { Args, Command, CommandOptions } from "@sapphire/framework";
+import { Command, CommandOptions } from "@sapphire/framework";
 import { fetchT, Target } from "@sapphire/plugin-i18next";
 import {
 	ChatInputCommandInteraction,
 	ContextMenuCommandInteraction,
-	Message,
 	MessageContextMenuCommandInteraction,
 	UserContextMenuCommandInteraction,
 } from "discord.js";
@@ -54,12 +53,6 @@ export abstract class SteveCommand extends Command {
 		return this.menuRun(interaction, t);
 	}
 
-	public override async messageRun(msg: Message, args: Args) {
-		const t = await this.fetchSteveT(msg);
-
-		return this.textRun(msg, args, t);
-	}
-
 	// eslint-disable-next-line @typescript-eslint/require-await
 	public async menuRun(_interaction: ContextMenuCommandInteraction, _t: SteveT): Promise<unknown> {
 		return undefined;
@@ -67,11 +60,6 @@ export abstract class SteveCommand extends Command {
 
 	// eslint-disable-next-line @typescript-eslint/require-await
 	public async slashRun(_interaction: ChatInputCommandInteraction, _t: SteveT): Promise<unknown> {
-		return undefined;
-	}
-
-	// eslint-disable-next-line @typescript-eslint/require-await
-	public async textRun(_message: Message, _args: Args, _t: SteveT): Promise<unknown> {
 		return undefined;
 	}
 
