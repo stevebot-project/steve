@@ -10,7 +10,7 @@ import type { ChatInputCommandInteraction } from "discord.js";
 })
 @RegisterChatInputCommand((builder, command) => builder.setName(command.name).setDescription(command.description))
 export default class extends SteveCommand {
-	public override async slashRun(interaction: ChatInputCommandInteraction, t: SteveT) {
+	protected override async slashRun(interaction: ChatInputCommandInteraction, t: SteveT) {
 		const reply = await interaction.fetchReply();
 
 		const reply_content = t(LanguageKeys.Commands.System.PingSuccess, {

@@ -37,7 +37,7 @@ import { AttachmentBuilder, ChatInputCommandInteraction, MessageFlags } from "di
 		.addSubcommand((subcommand) => subcommand.setName("view").setDescription("View a list of your current reminders")),
 )
 export default class extends Subcommand {
-	public get userSettings() {
+	private get userSettings() {
 		return container.settings.users;
 	}
 

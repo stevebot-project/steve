@@ -29,7 +29,7 @@ import { EmbedBuilder, GuildMember, InteractionContextType } from "discord.js";
 	builder.setName(command.name).setContexts(InteractionContextType.Guild),
 )
 export default class extends SteveCommand {
-	public override async slashRun(interaction: GuildSlashCommandInteraction, t: SteveT) {
+	protected override async slashRun(interaction: GuildSlashCommandInteraction, t: SteveT) {
 		const member = interaction.options.getMember("user");
 		if (!member) return interaction.editReply(t(LanguageKeys.Commands.Info.Whois.Errors.MemberNotFound));
 
@@ -38,7 +38,7 @@ export default class extends SteveCommand {
 		return interaction.editReply({ embeds: [embed] });
 	}
 
-	public override async menuRun(interaction: GuildUserMenuCommandInteraction, t: SteveT) {
+	protected override async menuRun(interaction: GuildUserMenuCommandInteraction, t: SteveT) {
 		if (!interaction.targetMember) return interaction.reply(t(LanguageKeys.Commands.Info.Whois.Errors.MemberNotFound));
 
 		const embed = this.buildEmbed(t, interaction.targetMember);

@@ -21,7 +21,7 @@ import { InteractionContextType } from "discord.js";
 )
 export default class extends SteveCommand {
 	// TODO: role being above bot
-	public override async slashRun(interaction: GuildSlashCommandInteraction, t: SteveT) {
+	protected override async slashRun(interaction: GuildSlashCommandInteraction, t: SteveT) {
 		const roleName = interaction.options.getString("role", true);
 		const role = interaction.guild.roles.cache.find(
 			(r) => r.name.toLowerCase() === roleName.toLowerCase() || r.id === roleName,

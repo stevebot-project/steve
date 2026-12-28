@@ -10,7 +10,7 @@ import { ChatInputCommandInteraction } from "discord.js";
 })
 @RegisterChatInputCommand((builder, command) => builder.setName(command.name).setDescription(command.description))
 export default class extends SteveCommand {
-	public override async slashRun(interaction: ChatInputCommandInteraction, t: SteveT) {
+	protected override async slashRun(interaction: ChatInputCommandInteraction, t: SteveT) {
 		return interaction.editReply({
 			content: t(LanguageKeys.Commands.Fun.Audino.Alt),
 			files: [{ attachment: "./assets/images/john_screech.png" }],

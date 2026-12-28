@@ -19,8 +19,8 @@ export type GuildUserMenuCommandInteraction = UserContextMenuCommandInteraction<
 export type GuildMessageMenuCommandInteraction = MessageContextMenuCommandInteraction<"cached">;
 
 export abstract class SteveCommand extends Command {
-	public readonly guildOnly: boolean;
-	public readonly shouldDefer: boolean;
+	private readonly guildOnly: boolean;
+	private readonly shouldDefer: boolean;
 
 	public constructor(context: Command.LoaderContext, options: SteveCommandOptions) {
 		super(context, options);
@@ -54,12 +54,12 @@ export abstract class SteveCommand extends Command {
 	}
 
 	// eslint-disable-next-line @typescript-eslint/require-await
-	public async menuRun(_interaction: ContextMenuCommandInteraction, _t: SteveT): Promise<unknown> {
+	protected async menuRun(_interaction: ContextMenuCommandInteraction, _t: SteveT): Promise<unknown> {
 		return undefined;
 	}
 
 	// eslint-disable-next-line @typescript-eslint/require-await
-	public async slashRun(_interaction: ChatInputCommandInteraction, _t: SteveT): Promise<unknown> {
+	protected async slashRun(_interaction: ChatInputCommandInteraction, _t: SteveT): Promise<unknown> {
 		return undefined;
 	}
 

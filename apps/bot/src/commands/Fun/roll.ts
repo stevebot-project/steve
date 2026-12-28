@@ -61,7 +61,7 @@ function NumComparator(a: number, b: number): number {
 		.addStringOption((option) => option.setName("dice").setDescription("Your dice roll.").setRequired(true)),
 )
 export default class extends SteveCommand {
-	public override slashRun(interaction: ChatInputCommandInteraction, t: SteveT) {
+	protected override slashRun(interaction: ChatInputCommandInteraction, t: SteveT) {
 		const results: DiceResult[] = [];
 
 		const input = interaction.options.getString("dice", true);

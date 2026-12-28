@@ -16,7 +16,7 @@ import {
 })
 @RegisterChatInputCommand((builder, command) => builder.setName(command.name).setDescription(command.description))
 export default class extends SteveCommand {
-	public override async slashRun(interaction: ChatInputCommandInteraction, t: SteveT) {
+	protected override async slashRun(interaction: ChatInputCommandInteraction, t: SteveT) {
 		try {
 			await this.sendFeedbackModal(interaction, t);
 

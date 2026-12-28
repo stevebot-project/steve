@@ -23,7 +23,7 @@ import {
 		.setDefaultMemberPermissions(PermissionFlagsBits.ManageGuild),
 )
 export default class extends SteveCommand {
-	public override async slashRun(interaction: GuildSlashCommandInteraction, t: SteveT) {
+	protected override async slashRun(interaction: GuildSlashCommandInteraction, t: SteveT) {
 		const [currentMemberlogId, currentReminderChannelId, currentServerlogId] =
 			await this.container.settings.guilds.getChannelSettings(interaction.guildId);
 

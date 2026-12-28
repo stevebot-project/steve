@@ -32,7 +32,7 @@ import { InteractionContextType, PermissionFlagsBits } from "discord.js";
 		),
 )
 export default class extends SteveCommand {
-	public override async slashRun(interaction: GuildSlashCommandInteraction, t: SteveT) {
+	protected override async slashRun(interaction: GuildSlashCommandInteraction, t: SteveT) {
 		const target = interaction.options.getMember("target");
 		if (!target) return interaction.editReply(t(LanguageKeys.Commands.Moderation.ErrorUnknownMember));
 
