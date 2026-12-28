@@ -1,3 +1,5 @@
 {
-	"not_in_cached_guild": "I cannot perform bot tasks in this server! Please make sure to invite me with the correct scopes and try again."
+	"missing_permissions": "I'm missing the permissions to do that!",
+	"not_in_cached_guild": "I cannot perform bot tasks in this server! Please make sure to invite me with the correct scopes and try again.",
+	"unexpected": "An unexpected error occurred."
 }
