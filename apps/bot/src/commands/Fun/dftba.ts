@@ -10,6 +10,6 @@ import type { ChatInputCommandInteraction } from "discord.js";
 @RegisterChatInputCommand((builder, command) => builder.setName(command.name).setDescription(command.description))
 export default class extends SteveCommand {
 	public override async slashRun(interaction: ChatInputCommandInteraction) {
-		return interaction.editReply({ content: randomDftba() });
+		return interaction.reply({ content: randomDftba() });
 	}
 }
