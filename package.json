@@ -9,6 +9,7 @@
   "scripts": {
     "build": "turbo build",
     "dev": "turbo dev",
+		"dev:clear": "turbo dev:clear",
     "lint": "turbo lint",
     "db:generate": "turbo db:generate",
     "db:migrate": "turbo db:migrate",
