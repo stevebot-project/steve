@@ -1,0 +1,14 @@
+{
+	"create": {
+		"embed": {
+			"title": "Invite Created for {{channel}}"
+		}
+	},
+	"delete": {
+		"embed": {
+			"title": "Invite for {{channel}} deleted"
+		}
+	},
+	"embed_footer": "Invite Code: {{code}}",
+	"unknown_channel": "Unknown Channel"
+}

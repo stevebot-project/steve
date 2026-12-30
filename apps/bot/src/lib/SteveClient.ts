@@ -35,6 +35,7 @@ const STEVE_CLIENT_OPTIONS: ClientOptions = {
 	i18n: setInternationalizationOptions(),
 	intents: [
 		GatewayIntentBits.GuildExpressions,
+		GatewayIntentBits.GuildInvites,
 		GatewayIntentBits.GuildMembers,
 		GatewayIntentBits.GuildMessages,
 		GatewayIntentBits.Guilds,
