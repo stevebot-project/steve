@@ -1,0 +1,13 @@
+{
+	"create": {
+		"embed": {
+			"title": "Role Created | {{name}}"
+		}
+	},
+	"delete": {
+		"embed": {
+			"title": "Role Deleted | {{name}}"
+		}
+	},
+	"embed_footer": "Role ID: {{id}}"
+}
