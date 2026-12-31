@@ -24,7 +24,7 @@ import { EmbedBuilder, InteractionContextType } from "discord.js";
 )
 export default class extends SteveCommand {
 	protected override async slashRun(interaction: GuildSlashCommandInteraction, t: SteveT) {
-		const name = interaction.options.getString("name", true);
+		const name = interaction.options.getString("name", true).toLowerCase();
 		const snippet = await this.container.settings.snippets.getSnippet(interaction.guildId, name);
 
 		if (!snippet) return interaction.editReply(t(LanguageKeys.Commands.Snippets.ErrorNotFound, { name }));

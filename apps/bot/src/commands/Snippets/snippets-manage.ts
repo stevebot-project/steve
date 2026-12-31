@@ -80,7 +80,7 @@ export default class extends Subcommand {
 			return interaction.reply(t(LanguageKeys.General.Errors.NotInCachedGuild));
 		}
 
-		const name = interaction.options.getString("name", true);
+		const name = interaction.options.getString("name", true).toLowerCase();
 		const content = interaction.options.getString("content", true);
 		const embed = interaction.options.getBoolean("embed") ?? false;
 
@@ -103,7 +103,7 @@ export default class extends Subcommand {
 			return interaction.reply(t(LanguageKeys.General.Errors.NotInCachedGuild));
 		}
 
-		const name = interaction.options.getString("name", true);
+		const name = interaction.options.getString("name", true).toLowerCase();
 		const content = interaction.options.getString("content", true);
 		const embed = interaction.options.getBoolean("embed");
 
@@ -126,7 +126,7 @@ export default class extends Subcommand {
 			return interaction.reply(t(LanguageKeys.General.Errors.NotInCachedGuild));
 		}
 
-		const name = interaction.options.getString("name", true);
+		const name = interaction.options.getString("name", true).toLowerCase();
 
 		const existing = await this.container.settings.snippets.getSnippet(interaction.guildId, name);
 

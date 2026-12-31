@@ -65,7 +65,7 @@ model Reminder {
 model Snippet {
   content String  @db.VarChar(1900)
   embed   Boolean @default(false)
-  guild   Guild   @relation(fields: [guildId], references: [id])
+  guild   Guild   @relation(fields: [guildId], onDelete: Cascade, references: [id])
   guildId String  @db.VarChar(19)
   name    String  @db.VarChar(100)
 

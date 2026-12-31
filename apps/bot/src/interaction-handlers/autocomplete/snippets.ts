@@ -15,7 +15,7 @@ export class AutocompleteHandler extends InteractionHandler {
 	}
 
 	public async run(interaction: AutocompleteInteraction<"cached">) {
-		const query = interaction.options.getFocused();
+		const query = interaction.options.getFocused().toLowerCase();
 
 		const snippets = query
 			? await this.container.settings.snippets.searchSnippetsByName(interaction.guildId, query)
