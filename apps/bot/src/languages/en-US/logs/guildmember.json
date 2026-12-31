@@ -7,6 +7,18 @@
 			}
 		}
 	},
+	"ban_add": {
+		"embed": {
+			"footer": "User ID: {{id}}",
+			"title": "Banned by {{executor}}"
+		}
+	},
+	"ban_remove": {
+		"embed": {
+			"footer": "User ID: {{id}}",
+			"title": "Unbanned by {{executor}}"
+		}
+	},
 	"remove": {
 		"embed": {
 			"duration_field": {

@@ -38,6 +38,7 @@ const STEVE_CLIENT_OPTIONS: ClientOptions = {
 		GatewayIntentBits.GuildInvites,
 		GatewayIntentBits.GuildMembers,
 		GatewayIntentBits.GuildMessages,
+		GatewayIntentBits.GuildModeration,
 		GatewayIntentBits.Guilds,
 		GatewayIntentBits.MessageContent,
 	],

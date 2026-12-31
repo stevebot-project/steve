@@ -9,6 +9,20 @@ export const Add = {
 	},
 };
 
+export const BanAdd = {
+	Embed: {
+		Footer: FT<{ id: string }>("logs/guildmember:ban_add.embed.footer"),
+		Title: FT<{ executor: string }>("logs/guildmember:ban_add.embed.title"),
+	},
+};
+
+export const BanRemove = {
+	Embed: {
+		Footer: FT<{ id: string }>("logs/guildmember:ban_remove.embed.footer"),
+		Title: FT<{ executor: string }>("logs/guildmember:ban_remove.embed.title"),
+	},
+};
+
 export const Remove = {
 	Embed: {
 		DurationField: {
