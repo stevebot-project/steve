@@ -13,7 +13,7 @@ export default class extends LogListener<Events.GuildEmojiUpdate> {
 
 		const executor = await fetchExecutor(newEmoji.guild, AuditLogEvent.EmojiUpdate);
 
-		const titleKey = newEmoji.animated
+		const title = newEmoji.animated
 			? LanguageKeys.Logs.Emoji.Update.NameChange.Embed.Title.Animated
 			: LanguageKeys.Logs.Emoji.Update.NameChange.Embed.Title.Static;
 
@@ -22,7 +22,7 @@ export default class extends LogListener<Events.GuildEmojiUpdate> {
 			.setColor(GuildLogColors.PINK)
 			.setFooter({ text: t(LanguageKeys.Logs.Emoji.EmbedFooter, { id: newEmoji.id }) })
 			.setTimestamp()
-			.setTitle(t(titleKey, { oldName: oldEmoji.name, newName: newEmoji.name }));
+			.setTitle(t(title, { oldName: oldEmoji.name, newName: newEmoji.name }));
 
 		return [embed];
 	}
