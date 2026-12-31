@@ -2,7 +2,8 @@
 	"add": {
 		"embed": {
 			"field": {
-				"name": "Member Joined Server",
+				"bot_name": "Bot added by {{executor}}",
+				"member_name": "Member Joined Server",
 				"value": "Account created {{duration}} ago"
 			}
 		}

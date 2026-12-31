@@ -3,7 +3,8 @@ import { FT, T } from "#utils/language";
 export const Add = {
 	Embed: {
 		Field: {
-			Name: T("logs/guildmember:add.embed.field.name"),
+			BotName: FT<{ executor: string }>("logs/guildmember:add.embed.field.bot_name"),
+			MemberName: T("logs/guildmember:add.embed.field.member_name"),
 			Value: FT<{ duration: string }>("logs/guildmember:add.embed.field.value"),
 		},
 	},
