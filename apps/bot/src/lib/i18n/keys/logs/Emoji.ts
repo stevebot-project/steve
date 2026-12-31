@@ -12,4 +12,15 @@ export const Delete = {
 	},
 };
 
+export const Update = {
+	NameChange: {
+		Embed: {
+			Title: {
+				Animated: FT<{ oldName: string; newName: string }>("logs/emoji:update.name_change.embed.title.animated"),
+				Static: FT<{ oldName: string; newName: string }>("logs/emoji:update.name_change.embed.title.static"),
+			},
+		},
+	},
+};
+
 export const EmbedFooter = FT<{ id: string }>("logs/emoji:embed_footer");

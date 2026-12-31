@@ -9,5 +9,15 @@
 			"title": "Emoji Deleted | {{name}}"
 		}
 	},
+	"update": {
+		"name_change": {
+			"embed": {
+				"title": {
+					"animated": "{{oldName}} animated emoji name changed to {{newName}}",
+					"static": "{{oldName}} emoji name changed to {{newName}}"
+				}
+			}
+		}
+	},
 	"embed_footer": "Emoji ID: {{id}}"
 }
