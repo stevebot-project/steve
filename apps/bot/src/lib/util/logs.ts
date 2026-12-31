@@ -1,38 +1,11 @@
 import { LanguageKeys } from "#lib/i18n/index";
 import { SteveT, TypedT } from "#utils/language";
-import { container } from "@sapphire/framework";
-import { AuditLogEvent, ChannelType, Guild, GuildAuditLogsEntry, GuildChannelType, TextChannel } from "discord.js";
+import { AuditLogEvent, ChannelType, Guild, GuildAuditLogsEntry, GuildChannelType } from "discord.js";
 
 export const fetchExecutor = async (guild: Guild, type: AuditLogEvent) => {
 	const entry = await fetchMostRecentAuditLog(guild, type);
 
 	return getExecutorFromEntry(entry);
-};
-
-export const fetchMemberlog = async (guild: Guild) => {
-	const guildSettings = await container.settings.guilds.getGuild(guild.id);
-	if (!guildSettings?.logEventGuildMemberUpdate) return null;
-
-	const memberlogId = guildSettings.channelMemberlog;
-	if (!memberlogId) return null;
-
-	const memberlog = guild.channels.cache.get(memberlogId);
-	if (!memberlog || !(memberlog instanceof TextChannel)) return null;
-
-	return memberlog;
-};
-
-export const fetchServerlog = async (guild: Guild) => {
-	const guildSettings = await container.settings.guilds.getGuild(guild.id);
-	if (!guildSettings?.logEventGuildMemberUpdate) return null;
-
-	const serverlogId = guildSettings.channelServerlog;
-	if (!serverlogId) return null;
-
-	const serverlog = guild.channels.cache.get(serverlogId);
-	if (!serverlog || !(serverlog instanceof TextChannel)) return null;
-
-	return serverlog;
 };
 
 export const fetchMostRecentAuditLog = async (guild: Guild, type: AuditLogEvent) => {
