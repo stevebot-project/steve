@@ -9,5 +9,12 @@
 			"title": "Role Deleted | {{name}}"
 		}
 	},
+	"update": {
+		"name_change": {
+			"embed": {
+				"title": "{{oldName}} role name changed to {{newName}}"
+			}
+		}
+	},
 	"embed_footer": "Role ID: {{id}}"
 }

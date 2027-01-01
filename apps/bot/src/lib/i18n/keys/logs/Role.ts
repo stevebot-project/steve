@@ -12,4 +12,12 @@ export const Delete = {
 	},
 };
 
+export const Update = {
+	NameChange: {
+		Embed: {
+			Title: FT<{ oldName: string; newName: string }>("logs/role:update.name_change.embed.title"),
+		},
+	},
+};
+
 export const EmbedFooter = FT<{ id: string }>("logs/role:embed_footer");
