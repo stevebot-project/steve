@@ -18,6 +18,14 @@ export const Delete = {
 	},
 };
 
+export const Update = {
+	NameChange: {
+		Embed: {
+			Title: FT<{ oldName: string; newName: string; type: string }>("logs/channel:update.name_change.embed.title"),
+		},
+	},
+};
+
 export const EmbedFooter = FT<{ id: string }>("logs/channel:embed_footer");
 
 export const Type = {
@@ -26,7 +34,7 @@ export const Type = {
 	Category: T("logs/channel:type.category"),
 	Forum: T("logs/channel:type.forum"),
 	Media: T("logs/channel:type.media"),
-	PrivateThread: T("logs/channel:private_thread"),
+	PrivateThread: T("logs/channel:type.private_thread"),
 	PublicThread: T("logs/channel:type.public_thread"),
 	StageVoice: T("logs/channel:type.stage_voice"),
 	Text: T("logs/channel:type.text"),

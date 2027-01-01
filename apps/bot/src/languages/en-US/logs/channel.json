@@ -15,6 +15,13 @@
 			}
 		}
 	},
+	"update": {
+		"name_change": {
+			"embed": {
+				"title": "{{oldName}} {{type}} name changed to {{newName}}"
+			}
+		}
+	},
 	"embed_footer": "Channel ID: {{id}}",
 	"type": {
 		"announcement": "Announcement Channel",
